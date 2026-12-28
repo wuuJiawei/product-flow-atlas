@@ -1,0 +1,38 @@
+[
+  {
+    "id": "xiaohongshu",
+    "name": "小红书",
+    "modules": [
+      {
+        "id": "creator",
+        "name": "创作者中心",
+        "description": "查看账号诊断、粉丝与收入数据，沿着受限笔记找到审核详情。"
+      },
+      {
+        "id": "buyer",
+        "name": "买手中心",
+        "description": "从新人任务和选品进入橱窗，对照商品编辑前后的变化。"
+      },
+      {
+        "id": "promotion",
+        "name": "薯条推广",
+        "description": "比较推广目标、受众、金额、优惠券和支付方式。"
+      },
+      {
+        "id": "orders",
+        "name": "订单中心",
+        "description": "从订单列表查看物流轨迹，了解晒单和售后入口。"
+      },
+      {
+        "id": "search",
+        "name": "搜索",
+        "description": "对照首页、市集、消息中的搜索入口、筛选和结果。"
+      },
+      {
+        "id": "notes",
+        "name": "笔记与作者主页",
+        "description": "从笔记进入评论、分享、作者主页、橱窗和私信。"
+      }
+    ]
+  }
+]

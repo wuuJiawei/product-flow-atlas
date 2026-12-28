@@ -1,29 +1,35 @@
-# 小红书操作流程图册
+# 产品流程图册 · Product Flow Atlas
 
-从 6 段小红书 App 操作录屏中，整理了 **75 组流程、563 张截图和 52 条操作路径**。截图包含弹窗、标签切换、操作反馈和长页面的不同段落。
+按产品和功能模块整理真实操作录屏。每个模块提供可搜索的离线图册和一张高清总览，保留页面、弹窗、标签切换、操作反馈和长页面的不同段落。
 
-**[下载完整图册与技能包](https://github.com/wuuJiawei/xiaohongshu-flows/archive/refs/heads/main.zip)** · [查看录屏整理技能](skills/juligou-recording-flow/SKILL.md)
+**[下载完整图册与技能包](https://github.com/wuuJiawei/product-flow-atlas/archive/refs/heads/main.zip)** · [查看录屏整理技能](skills/juligou-recording-flow/SKILL.md)
 
 解压后双击根目录的 `index.html`。目录和图册均可离线浏览，无需安装依赖。只想看一套时，可在下表中右键单击 HTML 链接，选择“链接另存为”，按链接文字命名后用浏览器打开。
 
-<p><a href="albums/creator"><img width="15%" alt="创作者中心" src="previews/creator.jpg"></a><a href="albums/buyer"><img width="15%" alt="买手中心" src="previews/buyer.jpg"></a><a href="albums/promotion"><img width="15%" alt="薯条推广" src="previews/promotion.jpg"></a><a href="albums/orders"><img width="15%" alt="订单中心" src="previews/orders.jpg"></a><a href="albums/search"><img width="15%" alt="搜索" src="previews/search.jpg"></a><a href="albums/notes"><img width="15%" alt="笔记与作者主页" src="previews/notes.jpg"></a></p>
+<!-- catalog -->
+**1 个产品 · 6 套图册 · 75 组流程 · 563 张截图 · 52 条操作路径**
+
+## 小红书
+
+<p><a href="products/xiaohongshu/creator"><img width="15%" alt="创作者中心" src="products/xiaohongshu/creator/preview.jpg"></a><a href="products/xiaohongshu/buyer"><img width="15%" alt="买手中心" src="products/xiaohongshu/buyer/preview.jpg"></a><a href="products/xiaohongshu/promotion"><img width="15%" alt="薯条推广" src="products/xiaohongshu/promotion/preview.jpg"></a><a href="products/xiaohongshu/orders"><img width="15%" alt="订单中心" src="products/xiaohongshu/orders/preview.jpg"></a><a href="products/xiaohongshu/search"><img width="15%" alt="搜索" src="products/xiaohongshu/search/preview.jpg"></a><a href="products/xiaohongshu/notes"><img width="15%" alt="笔记与作者主页" src="products/xiaohongshu/notes/preview.jpg"></a></p>
 
 | 图册 | 内容 | 离线 HTML | 单张总览 |
 | --- | --- | --- | --- |
-| 创作者中心 | 15 组 · 128 张 · 13 条路径 | [creator.html](https://raw.githubusercontent.com/wuuJiawei/xiaohongshu-flows/main/albums/creator/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/xiaohongshu-flows/main/albums/creator/overview.jpg) |
-| 买手中心 | 15 组 · 126 张 · 3 条路径 | [buyer.html](https://raw.githubusercontent.com/wuuJiawei/xiaohongshu-flows/main/albums/buyer/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/xiaohongshu-flows/main/albums/buyer/overview.jpg) |
-| 薯条推广 | 12 组 · 78 张 · 9 条路径 | [promotion.html](https://raw.githubusercontent.com/wuuJiawei/xiaohongshu-flows/main/albums/promotion/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/xiaohongshu-flows/main/albums/promotion/overview.jpg) |
-| 订单中心 | 9 组 · 57 张 · 9 条路径 | [orders.html](https://raw.githubusercontent.com/wuuJiawei/xiaohongshu-flows/main/albums/orders/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/xiaohongshu-flows/main/albums/orders/overview.jpg) |
-| 搜索 | 9 组 · 56 张 · 8 条路径 | [search.html](https://raw.githubusercontent.com/wuuJiawei/xiaohongshu-flows/main/albums/search/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/xiaohongshu-flows/main/albums/search/overview.jpg) |
-| 笔记与作者主页 | 15 组 · 118 张 · 10 条路径 | [notes.html](https://raw.githubusercontent.com/wuuJiawei/xiaohongshu-flows/main/albums/notes/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/xiaohongshu-flows/main/albums/notes/overview.jpg) |
+| 创作者中心 | 15 组 · 128 张 · 13 条路径 | [creator.html](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/creator/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/creator/overview.jpg) |
+| 买手中心 | 15 组 · 126 张 · 3 条路径 | [buyer.html](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/buyer/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/buyer/overview.jpg) |
+| 薯条推广 | 12 组 · 78 张 · 9 条路径 | [promotion.html](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/promotion/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/promotion/overview.jpg) |
+| 订单中心 | 9 组 · 57 张 · 9 条路径 | [orders.html](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/orders/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/orders/overview.jpg) |
+| 搜索 | 9 组 · 56 张 · 8 条路径 | [search.html](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/search/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/search/overview.jpg) |
+| 笔记与作者主页 | 15 组 · 118 张 · 10 条路径 | [notes.html](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/notes/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/notes/overview.jpg) |
+<!-- /catalog -->
 
 ## 如何查找一段操作
 
-以创作者中心为例，点击顶部「查看笔记受限原因」，可从作品列表逐步查看违规提示、审核详情和体验调研。也可以直接搜索「感谢反馈」查看提交调研后的画面。
+以小红书创作者中心为例，点击顶部「查看笔记受限原因」，可从作品列表逐步查看违规提示、审核详情和体验调研。也可以直接搜索「感谢反馈」查看提交调研后的画面。
 
 - **按流程**浏览同一业务下的页面，**按时间**还原录屏里的访问顺序。
 - 搜索页面名称、编号或时间。点击截图后，用方向键切图，点击「保存截图」下载单张图片。
-- 每套图册的 JPG 宽 5664 像素，编号与该套 HTML 一致。HTML 内嵌预览图和 1206 × 2622 的大图，可单独保存。
+- 每套图册的 JPG 宽 5664 像素，编号与该套 HTML 一致。HTML 内嵌预览图和原尺寸大图，可单独保存。
 
 ## 用自己的录屏制作图册
 
@@ -45,8 +51,15 @@ python3 "$S/scripts/recording.py" build "$W/flow.json" --work "$W" --out "$W/res
 
 扫描和生成均在本地运行。选帧和文字标注需要人工或助手审核，脚本没有自动脱敏功能。可用 `python3 skills/juligou-recording-flow/scripts/test_recording.py` 运行合成录屏测试。
 
+## 收录新产品或模块
+
+1. 在 `products/<产品标识>/<模块标识>/` 下放入 `index.html`（技能生成的离线图册）、`overview.jpg`（总览）和 `preview.jpg`（竖版封面）。例如 [小红书 · 订单中心](products/xiaohongshu/orders)。
+2. 在 [catalog.json](catalog.json) 添加产品或模块，填写名称、目录标识和模块说明。标识使用小写英文、数字和连字符。
+3. 运行 `python3 tools/build_catalog.py`，同步更新本页和离线目录。程序从图册中读取日期、分组、截图和路径数量。
+4. 发布前检查 HTML 内嵌的原图、预览图、总览和封面。请在生成前遮挡敏感区域，勿将原录屏和临时文件提交到公开仓库。
+
 ## 资料说明
 
-本项目独立整理，与小红书官方无隶属关系。界面、商标和截图中的内容归各自权利人所有。图册只记录当时可见的界面，商品金额、推广预估和示例奖励均以对应画面为准。
+本项目独立整理，与收录产品的官方团队无隶属关系。界面、商标和截图中的内容归各自权利人所有。图册只记录当时可见的界面，商品金额、推广预估和示例奖励均以对应画面为准。
 
 公开版对账号标识、订单及收件信息、私人相册、联系人、部分搜索记录和证照等区域作了遮挡，保留了流程所需的公开内容与部分业务数据。仓库不包含源录屏、未遮挡的私有版本或本地凭据。

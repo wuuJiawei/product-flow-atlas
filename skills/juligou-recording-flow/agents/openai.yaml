@@ -1,0 +1,4 @@
+interface:
+  display_name: "录屏页面与流程整理"
+  short_description: "从录屏逐页截图，按业务流程生成离线交互式 HTML 和高清汇总大图"
+  default_prompt: "用 $juligou-recording-flow 整理这段录屏，逐页截图并输出 HTML 和流程汇总大图。"

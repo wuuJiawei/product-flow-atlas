@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.ocr
+meta.json
+flow.json
+thumb/

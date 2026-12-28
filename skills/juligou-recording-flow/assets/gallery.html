@@ -1,0 +1,798 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%% · 页面与操作流程</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+html {
+  --red: #d5183d;
+  --ink: #1e2329;
+  --muted: #636a72;
+  --line: #e2e4e6;
+  --bg: #f6f7f7;
+  --rose: #fff0f3;
+  font:
+    15px/1.55 "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a,
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+select {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+}
+button:hover,
+a:hover {
+  color: var(--red);
+}
+:focus-visible {
+  outline: 3px solid #ed6f87;
+  outline-offset: 3px;
+}
+#shell {
+  display: grid;
+  grid-template-columns: 246px minmax(0, 1fr);
+  max-width: 1820px;
+  margin: auto;
+}
+aside {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: white;
+  overflow: auto;
+  padding: 28px 15px 18px;
+  border-right: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 750;
+  font-size: 19px;
+  padding: 0 10px 22px;
+}
+.brand svg {
+  width: 35px;
+  height: 35px;
+}
+.asidehead {
+  color: var(--muted);
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 12px 12px;
+}
+nav button {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+nav button b {
+  color: #878b92;
+  font:
+    600 12px ui-monospace,
+    monospace;
+}
+nav button.active {
+  color: var(--red);
+  background: var(--rose);
+  font-weight: 650;
+}
+nav .active b {
+  color: inherit;
+}
+aside footer {
+  font-size: 12px;
+  padding: 20px 12px 0;
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  line-height: 1.9;
+}
+main {
+  min-width: 0;
+  padding: 0 clamp(22px, 3.5vw, 66px) 60px;
+}
+header {
+  padding: 42px 0 10px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+h1 {
+  font-size: clamp(31px, 3vw, 53px);
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+.meta {
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.meta b {
+  font-size: 21px;
+  color: var(--ink);
+  margin-right: 4px;
+}
+.meta i {
+  height: 15px;
+  border-left: 1px solid #c7cad0;
+}
+header p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+#paths {
+  margin-top: 24px;
+  background: white;
+  border-radius: 16px;
+  padding: 4px 23px;
+  border: 1px solid var(--line);
+}
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 13px 0;
+}
+.flow + .flow {
+  border-top: 1px solid var(--line);
+}
+.flow strong {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.steps {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.steps button {
+  font-size: 13px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--bg);
+  white-space: nowrap;
+}
+.steps button:last-child,
+.steps button:hover {
+  background: var(--rose);
+  color: var(--red);
+}
+.steps span {
+  color: #999;
+}
+#bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #d8dbde;
+}
+.mode {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: #e9ebed;
+  white-space: nowrap;
+}
+.mode button {
+  padding: 6px 15px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.mode [aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px #10151a15;
+  font-weight: 650;
+}
+#search {
+  margin-left: auto;
+  border: 1px solid #d9dcdf;
+  border-radius: 10px;
+  min-width: 0;
+  width: min(34%, 300px);
+  padding: 9px 12px;
+  font-size: 14px;
+  background: white;
+}
+#count {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+#jump {
+  display: none;
+}
+section {
+  padding-top: 30px;
+  scroll-margin-top: 76px;
+}
+section + section {
+  border-top: 1px solid #d9dcdf;
+  margin-top: 40px;
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 25px;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+h2 b {
+  background: var(--red);
+  color: white;
+  font:
+    600 16px/32px ui-monospace,
+    monospace;
+  padding: 0 9px;
+  border-radius: 8px;
+}
+h2 small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: auto;
+}
+.route {
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+.summary {
+  color: #505863;
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px clamp(12px, 1.55vw, 26px);
+  margin-top: 22px;
+}
+.shot {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+}
+.stamp {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  font:
+    500 12px/1.3 ui-monospace,
+    monospace;
+  color: var(--muted);
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+.stamp b {
+  color: var(--red);
+  letter-spacing: 0.05em;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: %%WIDTH%%/%%HEIGHT%%;
+  border: 1px solid #d9dde0;
+  background: #fff;
+  border-radius: 13px;
+  box-shadow: 0 3px 7px #1e232908;
+  transition: box-shadow 0.15s;
+  cursor: zoom-in;
+}
+.shot:hover img {
+  box-shadow: 0 4px 20px #1e23291b;
+  border-color: #da6379;
+}
+.shot strong {
+  margin: 11px 0 4px;
+  font-size: 16px;
+}
+.shot small {
+  font-size: 13px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.note {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.85;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+dialog {
+  background: #15171b;
+  color: white;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+dialog[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.dbar,
+.dfoot {
+  display: flex;
+  align-items: center;
+  padding: 14px 24px;
+  gap: 12px;
+  background: #21242a;
+  flex-wrap: wrap;
+}
+.dbar b {
+  margin-right: auto;
+  font-size: 16px;
+}
+.dbar button,
+.dbar a,
+.dfoot button {
+  background: #363940;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: white;
+}
+dialog button:hover,
+dialog a:hover {
+  background: #51555d;
+}
+.dbar #close {
+  font-size: 22px;
+  padding: 0 10px;
+  background: none;
+}
+.dfoot p {
+  margin: auto;
+  text-align: center;
+  font-size: 14px;
+  color: #e7e8ec;
+}
+#stage {
+  overflow: auto;
+  text-align: center;
+  min-height: 0;
+  padding: 10px 0;
+  overscroll-behavior: contain;
+}
+#big {
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+  vertical-align: top;
+}
+#stage.zoom #big {
+  width: %%WIDTH%%px;
+  max-width: none;
+  height: auto;
+  cursor: zoom-out;
+}
+.dfoot button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+#empty {
+  margin: 60px auto;
+  text-align: center;
+}
+#empty button {
+  color: var(--red);
+}
+@media (max-width: 1140px) {
+  #shell {
+    grid-template-columns: 218px minmax(0, 1fr);
+  }
+  aside {
+    padding-inline: 8px;
+  }
+  main {
+    padding-inline: 22px;
+  }
+  .steps {
+    gap: 5px;
+  }
+  .flow {
+    gap: 12px;
+  }
+  .steps button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 910px) {
+  #shell {
+    display: block;
+  }
+  aside {
+    display: none;
+  }
+  #bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #jump {
+    display: block;
+    min-width: 0;
+    max-width: 210px;
+    border: 1px solid #d9dcdf;
+    padding: 8px 5px;
+    border-radius: 9px;
+    background: white;
+    font-size: 14px;
+  }
+  header {
+    padding-top: 25px;
+  }
+  #count {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  main {
+    padding-inline: 15px;
+  }
+  .meta {
+    font-size: 13px;
+  }
+  .meta b {
+    font-size: 17px;
+  }
+  #paths {
+    padding-inline: 13px;
+  }
+  .flow {
+    display: block;
+  }
+  .steps {
+    margin-top: 7px;
+  }
+  .steps span {
+    font-size: 10px;
+  }
+  .steps button {
+    padding: 4px 5px;
+  }
+  .mode button {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  #jump {
+    flex: 1;
+  }
+  #search {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 16px;
+  }
+  #bar {
+    padding: 9px 0;
+  }
+  h2 {
+    font-size: 20px;
+    gap: 8px;
+  }
+  h2 b {
+    font-size: 14px;
+    line-height: 26px;
+  }
+  section {
+    scroll-margin-top: 102px;
+    padding-top: 18px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .shot strong {
+    font-size: 14px;
+  }
+  .shot small {
+    font-size: 12px;
+  }
+  .dbar,
+  .dfoot {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .dbar b {
+    font-size: 14px;
+    width: 100%;
+  }
+  #close {
+    margin-left: auto;
+  }
+  .dfoot p {
+    font-size: 12px;
+    flex: 1;
+  }
+  .dfoot button {
+    padding: 6px 9px;
+  }
+  .stamp {
+    font-size: 11px;
+  }
+}
+</style></head>
+<body><div id="shell"><aside>
+<a href="#top" class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#e51a42"/><path d="M9 14h18l1 13H8l1-13Zm5 1v-4a4 4 0 0 1 8 0v4m-8 5 3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>流程图册</a>
+<div class="asidehead"><span>流程目录</span><a href="#top">回到顶部 ↑</a></div><nav></nav>
+<footer>%%DATE%%　录屏整理<br>原始画面 %%WIDTH%% × %%HEIGHT%%<br>时间均为录屏内位置</footer></aside>
+<main id="top"><header><div class="head"><h1>%%TITLE%%</h1><div class="meta"><span><b>%%GROUPS%%</b>组流程</span><i></i><span><b>%%COUNT%%</b>张截图</span><i></i><span><b>%%DURATION%%</b>录屏</span></div></div>
+<p>点击流程节点或截图查看原图。重复返回已合并，标签切换、弹窗和关键操作前后分别保留。</p><div id="paths"></div></header>
+<div id="bar"><div class="mode"><button id="biz" aria-pressed="true">按流程</button><button id="clock" aria-pressed="false">按时间</button></div>
+<select id="jump" aria-label="跳到流程"><option value="">流程目录</option></select><span id="count"></span>
+<input type="search" placeholder="搜索页面、编号或时间" aria-label="搜索页面、编号或时间" id="search"></div>
+<div id="results"></div>
+<div class="note">仅整理本次录屏实际出现的页面与状态。时间视图按所选截图排序，未包含每次返回和加载过程。对外分享前请检查截图中的敏感信息。<br>来源　%%SOURCE%%</div>
+</main></div>
+<dialog aria-label="查看原图"><div class="dbar"><b id="info"></b><button id="zoom">放大</button><a id="save" download>保存截图 ↓</a><button id="close" aria-label="关闭">×</button></div>
+<div id="stage"><img id="big" alt=""></div><div class="dfoot"><button id="prev">← 上一张</button><p id="desc"></p><button id="next">下一张 →</button></div></dialog>
+<script type="application/json" id="assets">%%ASSETS%%</script>
+<script>
+const groups = %%DATA%%,
+  all = groups.flatMap((g) => g.items),
+  $ = (s) => document.querySelector(s),
+  assets = JSON.parse($("#assets").textContent);
+$("#assets").remove();
+const imageURL = (id, full = false) => "data:image/jpeg;base64," + assets[Number(id) - 1][+full];
+const paths = %%PATHS%%;
+function esc(text) {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+let view = "biz",
+  visible = [],
+  queue = [],
+  position = 0,
+  active = "",
+  cards = new Map();
+const nav = $("nav"),
+  jump = $("#jump"),
+  input = $("#search"),
+  results = $("#results"),
+  dialog = $("dialog"),
+  big = $("#big"),
+  stage = $("#stage");
+function go(i) {
+  view = "biz";
+  input.value = "";
+  render();
+  if (i) $("#g" + i).scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+groups.forEach((g) => {
+  let b = document.createElement("button");
+  b.innerHTML = "<b>" + g.index + "</b>" + esc(g.title);
+  b.onclick = () => go(g.index);
+  nav.append(b);
+  jump.add(new Option(g.index + " " + g.title, g.index));
+});
+jump.onchange = () => go(jump.value);
+for (const [title, ids, labels] of paths) {
+  let row = document.createElement("div");
+  row.className = "flow";
+  row.innerHTML = "<strong>" + esc(title) + '</strong><div class="steps"></div>';
+  let steps = row.lastChild;
+  labels.forEach((text, i) => {
+    if (i) steps.insertAdjacentHTML("beforeend", "<span>→</span>");
+    let b = document.createElement("button");
+    b.textContent = text;
+    b.onclick = () =>
+      show(
+        ids.map((n) => all[n - 1]),
+        i,
+      );
+    steps.append(b);
+  });
+  $("#paths").append(row);
+}
+function card(s) {
+  if (cards.has(s.id)) return cards.get(s.id);
+  let el = document.createElement("button");
+  el.className = "shot";
+  el.dataset.id = s.id;
+  el.innerHTML =
+    '<span class="stamp"><b>' +
+    s.id +
+    "</b><time>" +
+    s.time +
+    '</time></span><img loading="lazy" decoding="async" width="470" height="%%PREVIEW%%" alt="' +
+    esc(s.name) +
+    '"><strong>' +
+    esc(s.name) +
+    "</strong><small>" +
+    esc(s.desc) +
+    "</small>";
+  el.querySelector("img").src = imageURL(s.id);
+  el.onclick = () => show(visible, visible.indexOf(s));
+  cards.set(s.id, el);
+  return el;
+}
+function render() {
+  let q = input.value.trim().toLowerCase(),
+    time = view === "clock";
+  $("#biz").setAttribute("aria-pressed", !time);
+  $("#clock").setAttribute("aria-pressed", time);
+  results.replaceChildren();
+  visible = [];
+  active = "-";
+  function match(s) {
+    return [s.id, s.time, s.name, s.desc, groups[+s.group - 1].title]
+      .join(" ")
+      .toLowerCase()
+      .includes(q);
+  }
+  let sections = time
+    ? [{ title: "录屏时间顺序", items: all.slice().sort((a, b) => a.frame - b.frame) }]
+    : groups;
+  for (let g of sections) {
+    let shots = g.items.filter(match);
+    if (!shots.length) continue;
+    let sec = document.createElement("section");
+    sec.id = "g" + (g.index || "time");
+    sec.innerHTML =
+      "<h2>" +
+      (time ? "" : "<b>" + g.index + "</b>") +
+      esc(g.title) +
+      "<small>" +
+      shots.length +
+      " 张</small></h2>" +
+      (time
+        ? ""
+        : '<p class="route">' +
+          esc(g.route) +
+          '</p><p class="summary">' +
+          esc(g.summary) +
+          "</p>") +
+      '<div class="grid"></div>';
+    for (let s of shots) {
+      sec.lastChild.append(card(s));
+      visible.push(s);
+    }
+    results.append(sec);
+  }
+  $("#count").textContent = visible.length + " / " + all.length + " 张";
+  if (!visible.length) {
+    results.innerHTML = '<div id="empty">未找到相关页面　<button>清空搜索</button></div>';
+    $("#empty button").onclick = () => {
+      input.value = "";
+      render();
+    };
+  }
+  updateNav();
+}
+function updateNav() {
+  let section = [...results.children].filter((e) => e.tagName === "SECTION"),
+    i = section.filter((e) => e.getBoundingClientRect().top <= 135).pop() || section[0],
+    n = view === "biz" && i ? i.id.slice(1) : "";
+  if (active === n) return;
+  active = n;
+  jump.value = n;
+  [...nav.children].forEach((b, j) => b.classList.toggle("active", j === +n - 1));
+}
+window.addEventListener("scroll", updateNav, { passive: true });
+function refresh() {
+  let y = $("#bar").getBoundingClientRect().top;
+  render();
+  if (y <= 2) window.scrollTo(0, results.offsetTop - $("#bar").offsetHeight);
+}
+for (let m of ["biz", "clock"])
+  $("#" + m).onclick = () => {
+    view = m;
+    refresh();
+  };
+input.oninput = refresh;
+function zoom(on, evt) {
+  const rect = big.getBoundingClientRect(),
+    hit = evt?.currentTarget === big;
+  const x = hit ? (evt.clientX - rect.left) / rect.width : 0.5,
+    y = hit ? (evt.clientY - rect.top) / rect.height : 0;
+  stage.classList.toggle("zoom", on);
+  $("#zoom").textContent = on ? "适应窗口" : "原图放大";
+  stage.scrollLeft = on ? big.clientWidth * x - stage.clientWidth / 2 : 0;
+  stage.scrollTop = on ? big.clientHeight * y - stage.clientHeight / 2 : 0;
+}
+function show(list, i) {
+  if (i < 0 || i >= list.length) return;
+  queue = list;
+  position = i;
+  let s = list[i],
+    g = groups[+s.group - 1];
+  big.src = imageURL(s.id, true);
+  big.alt = s.name;
+  $("#save").href = big.src;
+  $("#save").download = s.id + "-" + s.name + ".jpg";
+  $("#info").textContent = s.id + "　" + s.name + "　·　" + s.time;
+  $("#desc").textContent = i + 1 + " / " + list.length + "　" + s.desc;
+  $("#prev").disabled = i === 0;
+  $("#next").disabled = i === list.length - 1;
+  zoom(false);
+  if (!dialog.open) dialog.showModal();
+}
+$("#prev").onclick = () => show(queue, position - 1);
+$("#next").onclick = () => show(queue, position + 1);
+$("#zoom").onclick = big.onclick = (e) => zoom(!stage.classList.contains("zoom"), e);
+$("#close").onclick = () => dialog.close();
+stage.onclick = (e) => {
+  if (e.target === stage) dialog.close();
+};
+dialog.onkeydown = (e) => {
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    show(queue, position + (e.key === "ArrowLeft" ? -1 : 1));
+  }
+};
+dialog.onclose = () => {
+  big.removeAttribute("src");
+  $("#save").removeAttribute("href");
+};
+render();
+</script></body></html>

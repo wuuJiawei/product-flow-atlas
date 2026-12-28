@@ -11,3 +11,9 @@ __pycache__/
 meta.json
 flow.json
 thumb/
+node_modules/
+site/.vitepress/cache/
+site/.vitepress/dist/
+site/.vitepress/theme/catalog.generated.json
+site/public/screens/
+site/flows/

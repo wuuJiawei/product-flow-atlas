@@ -1,0 +1,15 @@
+{
+  "name": "product-flow-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 tools/build_site.py && vitepress dev site",
+    "build": "python3 tools/build_site.py && vitepress build site",
+    "preview": "vitepress preview site"
+  },
+  "devDependencies": {
+    "@lucide/vue": "^1.96.0",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.48"
+  }
+}

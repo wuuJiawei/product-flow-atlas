@@ -2,6 +2,8 @@
 
 按产品和功能模块整理真实操作录屏。每个模块提供可搜索的离线图册和一张高清总览，保留页面、弹窗、标签切换、操作反馈和长页面的不同段落。
 
+**[在线浏览 Flow Atlas](https://wuujiawei.github.io/product-flow-atlas/)** · [示例路径「查看笔记受限原因」](https://wuujiawei.github.io/product-flow-atlas/flows/xiaohongshu/creator/?paths=2)
+
 **[下载完整图册与技能包](https://github.com/wuuJiawei/product-flow-atlas/archive/refs/heads/main.zip)** · [查看录屏整理技能](skills/juligou-recording-flow/SKILL.md)
 
 解压后双击根目录的 `index.html`。目录和图册均可离线浏览，无需安装依赖。只想看一套时，可在下表中右键单击 HTML 链接，选择“链接另存为”，按链接文字命名后用浏览器打开。
@@ -25,7 +27,9 @@
 
 ## 如何查找一段操作
 
-以小红书创作者中心为例，点击顶部「查看笔记受限原因」，可从作品列表逐步查看违规提示、审核详情和体验调研。也可以直接搜索「感谢反馈」查看提交调研后的画面。
+在线版支持按产品筛选、搜索截图和收藏图册。收藏保存在当前浏览器。进入图册后可切换「流程分组」或「操作路径」，复制地址栏链接即可分享当前分组或路径。点开大图后可以左右滑动或用方向键切图。
+
+离线版以小红书创作者中心为例，点击顶部「查看笔记受限原因」，可从作品列表逐步查看违规提示、审核详情和体验调研。也可以直接搜索「感谢反馈」查看提交调研后的画面。
 
 - **按流程**浏览同一业务下的页面，**按时间**还原录屏里的访问顺序。
 - 搜索页面名称、编号或时间。点击截图后，用方向键切图，点击「保存截图」下载单张图片。
@@ -54,9 +58,23 @@ python3 "$S/scripts/recording.py" build "$W/flow.json" --work "$W" --out "$W/res
 ## 收录新产品或模块
 
 1. 在 `products/<产品标识>/<模块标识>/` 下放入 `index.html`（技能生成的离线图册）、`overview.jpg`（总览）和 `preview.jpg`（竖版封面）。例如 [小红书 · 订单中心](products/xiaohongshu/orders)。
-2. 在 [catalog.json](catalog.json) 添加产品或模块，填写名称、目录标识和模块说明。标识使用小写英文、数字和连字符。
+2. 在 [catalog.json](catalog.json) 添加产品或模块，填写名称、目录标识和模块说明。标识使用小写英文、数字和连字符。可选的 `cover` 数组按左、中、右指定三个截图编号，中间一张放在最前。
 3. 运行 `python3 tools/build_catalog.py`，同步更新本页和离线目录。程序从图册中读取日期、分组、截图和路径数量。
 4. 发布前检查 HTML 内嵌的原图、预览图、总览和封面。请在生成前遮挡敏感区域，勿将原录屏和临时文件提交到公开仓库。
+
+## 在线版构建与部署
+
+网站使用 VitePress 自定义主题。推送到 `main` 后，[GitHub Actions](https://github.com/wuuJiawei/product-flow-atlas/actions/workflows/pages.yml) 读取公开图册，提取缩略图和原图，生成每套图册的独立页面，再发布到 GitHub Pages。浏览时按需加载图片。构建不会修改离线图册。
+
+本地使用 Node.js 22 和 Python 3，运行以下命令后打开终端打印的网址。
+
+```bash
+npm ci
+npm run build
+npm run preview
+```
+
+开发主题时使用 `npm run dev`。更新图册或目录后重启开发服务。构建过程会重建 `site/flows/`、`site/public/screens/` 和主题内的 `catalog.generated.json`，请勿在这些位置存放手写文件。
 
 ## 资料说明
 

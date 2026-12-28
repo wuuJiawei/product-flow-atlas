@@ -16,7 +16,7 @@ def slug(item):
     return value
 
 
-def stats(folder):
+def metadata(folder):
     for name in ('index.html', 'preview.jpg', 'overview.jpg'):
         if not (folder / name).is_file():
             raise FileNotFoundError(folder / name)
@@ -32,7 +32,12 @@ def stats(folder):
             raise ValueError(f'Missing {name} in {folder}')
         return json.JSONDecoder().raw_decode(tail, match.end())[0]
     groups = field('groups')
-    return escape(date), len(groups), sum(len(g['items']) for g in groups), len(field('paths'))
+    return date, groups, field('paths')
+
+
+def stats(folder):
+    date, groups, paths = metadata(folder)
+    return escape(date), len(groups), sum(len(g['items']) for g in groups), len(paths)
 
 
 def update(name, content):

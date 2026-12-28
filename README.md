@@ -9,7 +9,7 @@
 解压后双击根目录的 `index.html`。目录和图册均可离线浏览，无需安装依赖。只想看一套时，可在下表中右键单击 HTML 链接，选择“链接另存为”，按链接文字命名后用浏览器打开。
 
 <!-- catalog -->
-**1 个产品 · 6 套图册 · 75 组流程 · 563 张截图 · 52 条操作路径**
+**2 个产品 · 7 套图册 · 87 组流程 · 664 张截图 · 62 条操作路径**
 
 ## 小红书
 
@@ -23,6 +23,14 @@
 | 订单中心 | 9 组 · 57 张 · 9 条路径 | [orders.html](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/orders/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/orders/overview.jpg) |
 | 搜索 | 9 组 · 56 张 · 8 条路径 | [search.html](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/search/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/search/overview.jpg) |
 | 笔记与作者主页 | 15 组 · 118 张 · 10 条路径 | [notes.html](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/notes/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/xiaohongshu/notes/overview.jpg) |
+
+## bilibili
+
+<p><a href="products/bilibili/membership"><img width="15%" alt="会员中心" src="products/bilibili/membership/preview.jpg"></a></p>
+
+| 图册 | 内容 | 离线 HTML | 单张总览 |
+| --- | --- | --- | --- |
+| 会员中心 | 12 组 · 101 张 · 10 条路径 | [membership.html](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/bilibili/membership/index.html) | [总览 JPG](https://raw.githubusercontent.com/wuuJiawei/product-flow-atlas/main/products/bilibili/membership/overview.jpg) |
 <!-- /catalog -->
 
 ## 如何查找一段操作

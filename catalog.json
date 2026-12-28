@@ -64,5 +64,21 @@
         ]
       }
     ]
+  },
+  {
+    "id": "bilibili",
+    "name": "bilibili",
+    "modules": [
+      {
+        "id": "membership",
+        "name": "会员中心",
+        "description": "查看哔哩哔哩大会员权益，比较续费套餐，了解赠卡、领福利和积分签到流程。",
+        "cover": [
+          74,
+          3,
+          39
+        ]
+      }
+    ]
   }
 ]
